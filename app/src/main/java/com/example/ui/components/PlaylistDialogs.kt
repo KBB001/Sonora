@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,14 +13,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,6 +41,14 @@ import com.example.domain.model.Playlist
 import com.example.domain.model.Track
 
 @Composable
+private fun obsidianTextFieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+    focusedBorderColor = MaterialTheme.colorScheme.primary,
+    unfocusedBorderColor = MaterialTheme.colorScheme.outline
+)
+
+@Composable
 fun CreatePlaylistDialog(
     onDismiss: () -> Unit,
     onCreate: (name: String, description: String) -> Unit
@@ -46,7 +58,9 @@ fun CreatePlaylistDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Новый плейлист") },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(22.dp),
+        title = { Text("Новый плейлист", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
@@ -54,6 +68,8 @@ fun CreatePlaylistDialog(
                     onValueChange = { name = it },
                     label = { Text("Название плейлиста") },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = obsidianTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("create_playlist_name_input")
@@ -63,6 +79,8 @@ fun CreatePlaylistDialog(
                     onValueChange = { description = it },
                     label = { Text("Описание (необязательно)") },
                     maxLines = 2,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = obsidianTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("create_playlist_desc_input")
@@ -77,6 +95,11 @@ fun CreatePlaylistDialog(
                     }
                 },
                 enabled = name.isNotBlank(),
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier.testTag("confirm_create_playlist_button")
             ) {
                 Text("Создать")
@@ -102,7 +125,9 @@ fun EditPlaylistDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Редактировать плейлист") },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(22.dp),
+        title = { Text("Редактировать плейлист", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
@@ -110,6 +135,8 @@ fun EditPlaylistDialog(
                     onValueChange = { name = it },
                     label = { Text("Название плейлиста") },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = obsidianTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("edit_playlist_name_input")
@@ -119,6 +146,8 @@ fun EditPlaylistDialog(
                     onValueChange = { description = it },
                     label = { Text("Описание") },
                     maxLines = 3,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = obsidianTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("edit_playlist_desc_input")
@@ -133,6 +162,11 @@ fun EditPlaylistDialog(
                     }
                 },
                 enabled = name.isNotBlank(),
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier.testTag("confirm_edit_playlist_button")
             ) {
                 Text("Сохранить")
@@ -157,7 +191,9 @@ fun ImportYouTubePlaylistDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isLoading) onDismiss() },
-        title = { Text("Импорт плейлиста YouTube") },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(22.dp),
+        title = { Text("Импорт плейлиста YouTube", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
@@ -171,6 +207,8 @@ fun ImportYouTubePlaylistDialog(
                     label = { Text("https://youtube.com/playlist?list=...") },
                     singleLine = true,
                     enabled = !isLoading,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = obsidianTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("import_playlist_url_input")
@@ -188,6 +226,11 @@ fun ImportYouTubePlaylistDialog(
             Button(
                 onClick = { onImport(url.trim()) },
                 enabled = url.isNotBlank() && !isLoading,
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier.testTag("confirm_import_playlist_button")
             ) {
                 Text(if (isLoading) "Импорт..." else "Импортировать")
@@ -217,7 +260,9 @@ fun AddToPlaylistDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Добавить в плейлист") },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(22.dp),
+        title = { Text("Добавить в плейлист", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
@@ -235,9 +280,11 @@ fun AddToPlaylistDialog(
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(RoundedCornerShape(14.dp))
                                     .clickable { onSelectPlaylist(playlist.id) },
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                color = MaterialTheme.colorScheme.surfaceContainer
                             ) {
                                 Row(
                                     modifier = Modifier.padding(12.dp),
@@ -278,6 +325,8 @@ fun AddToPlaylistDialog(
                         onValueChange = { newPlaylistName = it },
                         label = { Text("Название нового плейлиста") },
                         singleLine = true,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = obsidianTextFieldColors(),
                         modifier = Modifier.fillMaxWidth()
                     )
                 } else {
@@ -297,7 +346,12 @@ fun AddToPlaylistDialog(
                             onCreateNewPlaylistAndAdd(newPlaylistName.trim())
                         }
                     },
-                    enabled = newPlaylistName.isNotBlank()
+                    enabled = newPlaylistName.isNotBlank(),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
                 ) {
                     Text("Создать и добавить")
                 }
